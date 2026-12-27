@@ -3,7 +3,7 @@ import axios from "axios";
 import type { Conversation } from "@/schema/conversationSchema";
 import { formatConversationTime } from "@/lib/formatTime";
 
-const API_END_POINT = "http://localhost:8000/api/conversation";
+const API_END_POINT = "/api/conversation";
 axios.defaults.withCredentials = true;
 
 type ConversationState = {

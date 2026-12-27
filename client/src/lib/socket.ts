@@ -7,7 +7,7 @@ export const connectSocket = () => {
     if (socket?.connected || isConnecting) return socket;
 
     isConnecting = true;
-    socket = io("http://localhost:8000", { withCredentials: true });
+    socket = io({ withCredentials: true });
 
     socket.on("connect", () => {
         isConnecting = false;

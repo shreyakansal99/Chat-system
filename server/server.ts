@@ -4,6 +4,7 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 import dotenv from "dotenv";
 import { Server } from "socket.io";
+import path from "path";
 
 import userRoutes from "./src/routes/user.routes";
 import conversationRoutes from "./src/routes/conversation.routes";
@@ -53,6 +54,14 @@ const io = new Server(server, {
     credentials: true,
   },
 });
+
+if (process.env.NODE_ENV === "production") {
+  const clientDist = path.resolve(process.cwd(), "../client/dist");
+  app.use(express.static(clientDist));
+  app.use((_req, res) => {
+    res.sendFile(path.join(clientDist, "index.html"));
+  });
+}
 
 initializeSocket(io);
 

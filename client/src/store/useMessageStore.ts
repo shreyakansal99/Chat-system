@@ -4,7 +4,7 @@ import type { Message } from "@/schema/messageSchema";
 import { getSocket } from "@/lib/socket";
 import { useConversationStore } from "./useConversationStore";
 
-const API_END_POINT = "http://localhost:8000/api/message";
+const API_END_POINT = "/api/message";
 axios.defaults.withCredentials = true;
 
 type MessageState = {

@@ -7,7 +7,7 @@ import { useConversationStore } from "./useConversationStore";
 import { connectSocket, disconnectSocket } from "@/lib/socket";
 import { getSocket } from "@/lib/socket";
 
-const API_END_POINT = "http://localhost:8000/api/user";
+const API_END_POINT = "/api/user";
 axios.defaults.withCredentials = true;
 
 type User = {
